@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Professor Outreach Tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%89%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth" hidden>
+  <form id="authForm">
+    <h1>Outreach Tracker</h1>
+    <p>Sign in to see the same list on every device.</p>
+    <div id="setup" hidden>Firebase is not set up yet. Open <code>firebase-config.js</code> and paste your config (see README).</div>
+    <label>Email<input id="em" type="email" autocomplete="email" required></label>
+    <label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label>
+    <div class="row"><button class="primary" data-act="signin" type="submit">Sign in</button><button type="button" data-act="signup">Create account</button></div>
+    <button type="button" class="link" data-act="reset">Forgot password?</button>
+    <p id="authMsg" class="err"></p>
+  </form>
+</section>
+<div id="app" hidden>
+  <header>
+    <h1>Outreach Tracker</h1>
+    <nav id="nav"></nav>
+    <div class="hr"><button class="primary" data-act="new">Add professor</button><button class="primary" data-act="shot">From screenshot</button><input type="file" id="shot" accept="image/*" hidden><button data-act="theme" title="Switch light/dark">Theme</button><button data-act="out">Sign out</button></div>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
